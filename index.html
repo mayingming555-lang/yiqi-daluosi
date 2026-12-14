@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffb52e">
+<meta name="description" content="打工人专属流水线小游戏：打卡、打螺丝、计件工资、躲老板巡视、摸鱼喝奶茶，从普工一路升到老板！">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一起打螺丝 · 打工人专属流水线小游戏">
+<meta property="og:description" content="按住螺丝，绿区松手！计件工资、日结工资条、月结发薪——看看你能从普工升到老板吗？">
+<meta property="og:image" content="https://mayingming555-lang.github.io/yiqi-daluosi/og-image.png">
+<meta property="og:url" content="https://mayingming555-lang.github.io/yiqi-daluosi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2216%22 fill=%22%23c9ced9%22 stroke=%22%234a5266%22 stroke-width=%223%22/%3E%3Cpath d=%22M12 20h16M20 12v16%22 stroke=%22%234a5266%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <title>一起打螺丝</title>
 <style>
@@ -336,7 +348,7 @@ background-image:linear-gradient(rgba(0,0,0,.025) 1px,transparent 1px);backgroun
   <button class="btn red" id="btnBoard1">🏆 光荣榜</button>
   <button class="btn gray" id="btnAch1">🏅 成就</button>
  </div>
- <div class="foot">纯属虚构 · 如有雷同，那你也在打螺丝 · <a href="#" id="btnReset" style="color:inherit">重置存档</a></div>
+ <div class="foot">纯属虚构 · 如有雷同，那你也在打螺丝 · <a href="#" id="btnSaveCode" style="color:inherit">存档码</a> · <a href="#" id="btnReset" style="color:inherit">重置存档</a></div>
 </div>
 
 <div id="clockin" class="screen hidden">
@@ -385,6 +397,8 @@ background-image:linear-gradient(rgba(0,0,0,.025) 1px,transparent 1px);backgroun
 </div></div>
 
 <div id="imgModal" class="screen dim hidden"><div class="card"><h2>工资条已生成</h2><p style="margin:0 0 10px;font-size:13px;color:#666">电脑已自动下载；手机请长按图片保存 / 分享</p><img id="slipImg" alt="工资条"><div class="btnrow"><button class="btn small" id="imgClose">好的</button></div></div></div>
+
+<div id="saveModal" class="screen dim hidden"><div class="card"><h2>存档码</h2><p style="margin:0 0 10px;font-size:13px;color:#666">换手机、清缓存前先导出存档码存好；新设备粘贴进来即可恢复进度（钱、职级、工具、成就都会回来）。</p><textarea id="saveCodeTxt" rows="5" placeholder="点「导出存档码」生成，或把存档码粘贴到这里再点「导入存档码」" style="width:100%;border:2px solid #d8dce8;border-radius:12px;padding:10px;font-size:12px;font-family:monospace;resize:vertical;box-sizing:border-box"></textarea><div class="btnrow"><button class="btn blue small" id="btnExportSave">导出存档码</button><button class="btn green small" id="btnImportSave">导入存档码</button><button class="btn gray small" id="saveClose">关闭</button></div></div></div>
 
 <div id="ending" class="screen hidden"><canvas id="endCv"></canvas><div class="story" id="endStory"></div><div class="btnrow"><button class="btn" id="endBtn">……那就继续打螺丝吧</button></div></div>
 
@@ -1240,11 +1254,15 @@ function shareCardPng(slip){const st=slip._stats||{};const Wd=720,Hh=960;const c
   x.fillStyle='#2b2d42';x.font=`900 24px ${FONT}`;x.textAlign='right';x.fillText(row[1],Wd-90,y+32)});
  x.textAlign='center';x.fillStyle='#8a4b00';x.font=`700 16px ${FONT}`;x.fillText('—— 打螺丝一时爽，一直拧一直爽 ——',Wd/2,Hh-48);
  return c.toDataURL('image/png')}
-function doShareReport(){if(!curSlip)return;SFX.share();const url=shareCardPng(curSlip);
- const a=document.createElement('a');a.href=url;a.download=`一起打螺丝-战报-第${curSlip.day}天.png`;document.body.appendChild(a);a.click();a.remove();
+function dataUrlToBlob(u){const i=u.indexOf(',');const mime=(u.slice(0,i).match(/:(.*?);/)||[])[1]||'image/png';const bin=atob(u.slice(i+1));const arr=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);return new Blob([arr],{type:mime})}
+async function doShareReport(){if(!curSlip)return;SFX.share();const url=shareCardPng(curSlip);
+ const name=`一起打螺丝-战报-第${curSlip.day}天.png`;
+ try{const file=new File([dataUrlToBlob(url)],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'一起打螺丝 · 打工战报',text:`我在《一起打螺丝》第${curSlip.day}天实发 ¥${fmt(curSlip.net)}，来比比谁拧得快！`});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
  $('#slipImg').src=url;$('#imgModal h2').textContent='打工战报已生成';show('imgModal')}
 /* ---------- 界面切换 ---------- */
-const SCREENS=['start','clockin','pause','otModal','payslip','shopScr','imgModal','ending','signup','boardScr','ipo','achScr','famScr'];
+const SCREENS=['start','clockin','pause','otModal','payslip','shopScr','imgModal','saveModal','ending','signup','boardScr','ipo','achScr','famScr'];
 function show(id){for(const s of SCREENS)$('#'+s).classList.toggle('hidden',s!==id&&!(id==='imgModal'&&s==='payslip')&&!(id==='boardScr'&&s===boardFrom))}
 function setGameUi(on){$('#hud').classList.toggle('hidden',!on);$('#controls').classList.toggle('hidden',!on);if(!on){$('#bossWarn').classList.add('hidden');$('#phone').classList.add('hidden');$('#chat').innerHTML=''}layout()}
 let toastT=0;function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,1600)}
@@ -1554,6 +1572,14 @@ function loop(ts){const dt=Math.min(.05,(ts-lastT)/1000);lastT=ts;now=ts/1000;
 addEventListener('resize',()=>{layout()});
 $('#btnStart').onclick=()=>{SFX.click();if(!PNAME)openSignup(true);else goClockIn()};
 $('#btnReset').onclick=e=>{e.preventDefault();if(confirm('确定重置所有存档？（钱、职级、工具都会清零）')){S=defSave();save();goStart();toast('已重置，重新入职')}};
+
+/* ---------- 存档码导出/导入 ---------- */
+function saveToCode(){const bytes=new TextEncoder().encode(JSON.stringify(S));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return 'DLS1.'+btoa(bin)}
+function codeToSave(code){code=(code||'').trim();if(!code.startsWith('DLS1.'))throw new Error('bad');const bin=atob(code.slice(5).replace(/\s+/g,''));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(bytes));if(!o||o.v!==1||typeof o.money!=='number'||typeof o.day!=='number')throw new Error('bad');const d=defSave();return Object.assign(d,o,{up:Object.assign(d.up,o.up||{}),opt:Object.assign(d.opt,o.opt||{},{packs:Object.assign(d.opt.packs,(o.opt&&o.opt.packs)||{})}),ach:Object.assign({},d.ach,o.ach||{}),tipsSeen:Object.assign({},d.tipsSeen,o.tipsSeen||{}),month:Object.assign(defMonth(),o.month||{})})}
+$('#btnSaveCode').onclick=e=>{e.preventDefault();SFX.click();show('saveModal')};
+$('#saveClose').onclick=()=>{SFX.click();goStart()};
+$('#btnExportSave').onclick=async()=>{SFX.click();const code=saveToCode();const ta=$('#saveCodeTxt');ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);toast('存档码已复制，粘贴到备忘录存好')}catch(e){toast('存档码已生成，长按复制保存')}};
+$('#btnImportSave').onclick=()=>{SFX.click();try{const ns=codeToSave($('#saveCodeTxt').value);if(!confirm(`导入后将覆盖当前进度（当前：第 ${S.day+1} 天 · 余额 ¥${fmt(S.money)}），确定导入吗？`))return;S=ns;save();goStart();toast('存档导入成功，欢迎回来打螺丝')}catch(e){toast('存档码不对劲，检查一下有没有复制全')}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
@@ -1579,4 +1605,5 @@ function boot(){layout();refreshMute();goStart();requestAnimationFrame(loop);
 }
 boot();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body></html>
