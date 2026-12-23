@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
   <defs>
-    <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
-      <circle cx="5" cy="5" r="2.5" fill="#ffffff" opacity="0.1"/>
+    <pattern id="rivets" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#8d97ab" opacity="0.28"/>
     </pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3548"/>
+      <stop offset="1" stop-color="#121821"/>
+    </linearGradient>
     <g id="screw">
       <circle r="50" fill="#c9ced9" stroke="#4a5266" stroke-width="6"/>
       <path d="M-31 0h62M0 -31v62" stroke="#4a5266" stroke-width="10" stroke-linecap="round"/>
@@ -10,26 +14,27 @@
     </g>
   </defs>
 
-  <rect width="1200" height="630" fill="#20263a"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="#121821"/>
+  <rect width="1200" height="630" fill="url(#steel)"/>
+  <rect width="1200" height="630" fill="url(#rivets)"/>
+  <rect y="608" width="1200" height="22" fill="#ffb020"/>
+  <rect y="608" width="1200" height="22" fill="#1a1408" opacity="0.0"/>
 
-  <!-- 左侧标题 -->
-  <text x="70" y="150" font-size="108" font-weight="900" fill="#ffcf3f" stroke="#5a2d00" stroke-width="3">一起打螺丝</text>
-  <text x="72" y="220" font-size="40" font-weight="700" fill="#ffffff">打工人专属 · 拧紧每一天</text>
-  <text x="72" y="305" font-size="36" fill="#d2d8eb">按住螺丝，绿区松手！</text>
-  <text x="72" y="367" font-size="36" fill="#d2d8eb">计件工资 · 日结工资条</text>
-  <text x="72" y="429" font-size="36" fill="#d2d8eb">从普工一路升到老板</text>
+  <text x="70" y="150" font-size="96" font-weight="900" fill="#ffe7a8">一起打螺丝</text>
+  <text x="72" y="214" font-size="36" font-weight="700" fill="#f4efe4">打工人专属 · 拧紧每一天</text>
+  <text x="72" y="292" font-size="32" fill="#c9d0de">按住螺丝，绿区松手</text>
+  <text x="72" y="348" font-size="32" fill="#c9d0de">计件工资 · 日结工资条</text>
+  <text x="72" y="404" font-size="32" fill="#c9d0de">从普工一路升到老板</text>
 
   <use href="#screw" transform="translate(130 505) rotate(18) scale(0.96)"/>
   <use href="#screw" transform="translate(245 530) rotate(-24) scale(0.68)"/>
   <use href="#screw" transform="translate(355 500) rotate(40) scale(0.84)"/>
-  <text x="70" y="604" font-size="30" font-weight="700" fill="#ff9f1c">打螺丝一时爽，一直拧一直爽</text>
+  <text x="70" y="590" font-size="28" font-weight="700" fill="#ffb020">三号线精密工坊</text>
 
-  <!-- 右侧工资条 -->
   <g>
-    <rect x="700" y="70" width="430" height="490" rx="26" fill="#fffdf4"/>
-    <path d="M700 96a26 26 0 0 1 26-26h378a26 26 0 0 1 26 26v54H700z" fill="#ff9f1c"/>
-    <text x="915" y="124" font-size="34" font-weight="900" fill="#5a2d00" text-anchor="middle">工资条</text>
+    <rect x="700" y="70" width="430" height="490" rx="26" fill="#f3ead4"/>
+    <path d="M700 96a26 26 0 0 1 26-26h378a26 26 0 0 1 26 26v54H700z" fill="#e07a2f"/>
+    <text x="915" y="124" font-size="34" font-weight="900" fill="#fff6de" text-anchor="middle">工资条</text>
 
     <g font-size="26">
       <rect x="730" y="185" width="370" height="46" rx="12" fill="#ffffff"/>
