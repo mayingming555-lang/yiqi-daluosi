@@ -24,8 +24,12 @@ jobs:
           rsvg-convert -w 192 -h 192 icon.svg -o icon-192.png
           rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png
       - uses: actions/configure-pages@v5
+      - name: Stage web assets for Pages
+        run: |
+          mkdir -p _site
+          rsync -a --exclude ios --exclude _site --exclude .git ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

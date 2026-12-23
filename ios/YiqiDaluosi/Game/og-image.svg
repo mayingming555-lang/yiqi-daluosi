@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.5" fill="#ffffff" opacity="0.1"/>
+    </pattern>
+    <g id="screw">
+      <circle r="50" fill="#c9ced9" stroke="#4a5266" stroke-width="6"/>
+      <path d="M-31 0h62M0 -31v62" stroke="#4a5266" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="-16" cy="-20" r="9" fill="#ffffff" opacity="0.5"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="#20263a"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- 左侧标题 -->
+  <text x="70" y="150" font-size="108" font-weight="900" fill="#ffcf3f" stroke="#5a2d00" stroke-width="3">一起打螺丝</text>
+  <text x="72" y="220" font-size="40" font-weight="700" fill="#ffffff">打工人专属 · 拧紧每一天</text>
+  <text x="72" y="305" font-size="36" fill="#d2d8eb">按住螺丝，绿区松手！</text>
+  <text x="72" y="367" font-size="36" fill="#d2d8eb">计件工资 · 日结工资条</text>
+  <text x="72" y="429" font-size="36" fill="#d2d8eb">从普工一路升到老板</text>
+
+  <use href="#screw" transform="translate(130 505) rotate(18) scale(0.96)"/>
+  <use href="#screw" transform="translate(245 530) rotate(-24) scale(0.68)"/>
+  <use href="#screw" transform="translate(355 500) rotate(40) scale(0.84)"/>
+  <text x="70" y="604" font-size="30" font-weight="700" fill="#ff9f1c">打螺丝一时爽，一直拧一直爽</text>
+
+  <!-- 右侧工资条 -->
+  <g>
+    <rect x="700" y="70" width="430" height="490" rx="26" fill="#fffdf4"/>
+    <path d="M700 96a26 26 0 0 1 26-26h378a26 26 0 0 1 26 26v54H700z" fill="#ff9f1c"/>
+    <text x="915" y="124" font-size="34" font-weight="900" fill="#5a2d00" text-anchor="middle">工资条</text>
+
+    <g font-size="26">
+      <rect x="730" y="185" width="370" height="46" rx="12" fill="#ffffff"/>
+      <text x="750" y="216" fill="#666666">合格</text>
+      <text x="1080" y="216" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">38 件</text>
+
+      <rect x="730" y="243" width="370" height="46" rx="12" fill="#fff8ea"/>
+      <text x="750" y="274" fill="#666666">完美</text>
+      <text x="1080" y="274" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">81 颗</text>
+
+      <rect x="730" y="301" width="370" height="46" rx="12" fill="#ffffff"/>
+      <text x="750" y="332" fill="#666666">滑丝</text>
+      <text x="1080" y="332" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">3 颗</text>
+
+      <rect x="730" y="359" width="370" height="46" rx="12" fill="#fff8ea"/>
+      <text x="750" y="390" fill="#666666">连击</text>
+      <text x="1080" y="390" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">31</text>
+
+      <rect x="730" y="417" width="370" height="46" rx="12" fill="#ffffff"/>
+      <text x="750" y="448" fill="#666666">实发</text>
+      <text x="1080" y="448" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">¥128.50</text>
+
+      <rect x="730" y="475" width="370" height="46" rx="12" fill="#fff8ea"/>
+      <text x="750" y="506" fill="#666666">称号</text>
+      <text x="1080" y="506" font-weight="900" font-size="28" fill="#2b2d42" text-anchor="end">打工人</text>
+    </g>
+  </g>
+</svg>
