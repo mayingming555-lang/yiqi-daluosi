@@ -2,7 +2,7 @@
   "pack": "yiqi-daluosi art assets v2",
   "style": "统一明亮暖色、柔和 3D 质感 2D 卡通工厂风（参考吉祥物 mascot-worker），所有素材以吉祥物为参考图生成",
   "source": "mayingming555-lang/yiqi-daluosi@main index.html",
-  "total_bytes": 416021,
+  "total_bytes": 443541,
   "files": [
     {
       "file": "assets/bg-workshop.webp",
@@ -237,12 +237,21 @@
       "transparent": true,
       "replaces": "静音按钮 #muteBtn1/#muteBtn2（ICO.soundOn）",
       "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/boss-manager.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 27520,
+      "transparent": true,
+      "replaces": "drawBoss() 代码绘制的巡视老板（游戏画面 render() 中 b.phase==='walk' 时绘制；警告阶段的边缘箭头可保留）",
+      "integration_note": "透明 PNG 512×512；按老板行进方向 dir 水平翻转（ctx.scale(dir,1)），脚底对齐 walkY，高度与原 drawBoss 的 s 尺寸一致；与 mascot-worker.png 同一画风"
     }
   ],
   "notes": [
     "金色零件（p.gold）：可用 canvas filter（如 sepia/hue-rotate + 金色光晕）给零件贴图上金色，或保留原金色光晕效果",
     "零件绘制入口：render() 中 p.T.draw(ctx, PS, p, t)，建议改为 ctx.drawImage(sprite, -PS/2, -PS/2, PS, PS)，螺丝仍由 drawScrew 按 slots 叠加绘制",
-    "未包含：老板 drawBoss()、工资条/结局/IPO 画面专用绘制，仍为代码绘制，可后续补充",
-    "sw.js 如有缓存清单，集成时需把 assets/ 加入预缓存"
+    "sw.js 如有缓存清单，集成时需把 assets/ 加入预缓存",
+    "老板 drawBoss() 已补充 boss-manager.png（v2 追加）"
   ]
 }
