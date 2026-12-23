@@ -1,0 +1,248 @@
+{
+  "pack": "yiqi-daluosi art assets v2",
+  "style": "统一明亮暖色、柔和 3D 质感 2D 卡通工厂风（参考吉祥物 mascot-worker），所有素材以吉祥物为参考图生成",
+  "source": "mayingming555-lang/yiqi-daluosi@main index.html",
+  "total_bytes": 416021,
+  "files": [
+    {
+      "file": "assets/bg-workshop.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 52934,
+      "transparent": false,
+      "replaces": "开始页 #start、入职页 #signup、打卡页 #clockin 的 .workshop CSS 背景（深色渐变+圆点+底部警示条）；游戏画面 buildBg() 生成的 bgCv 背景（深色墙、窗、横幅、地面）",
+      "integration_note": "不透明竖版背景，cover 铺满；中央偏下较干净，便于放 UI"
+    },
+    {
+      "file": "assets/mascot-worker.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 34947,
+      "transparent": true,
+      "replaces": "drawMascot() 代码绘制的安全帽工人：开始页 canvas#mascotCv（drawStartMascot）、打卡页 canvas#ciCv（drawClockinMascot）、入职工牌照片 canvas#suCv / #gpCv（drawPhoto）、工资条（payslip 约 1392 行）、游戏内工位区吉祥物（render 中 drawMascot）",
+      "integration_note": "透明 PNG；替换各 canvas 绘制或直接用 <img>"
+    },
+    {
+      "file": "assets/conveyor-belt.webp",
+      "width": 1080,
+      "height": 172,
+      "bytes": 21406,
+      "transparent": true,
+      "replaces": "drawBelt() 绘制的传送带（beltTop~beltBot 带面 + 下方滚轮/黄黑警示条）",
+      "integration_note": "透明 WebP，左右贯穿可横向平铺；建议按高度拉伸到 belt 区域，可叠加随 G.belt 偏移的滚动纹理或滚轮动画"
+    },
+    {
+      "file": "assets/part-board.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 42254,
+      "transparent": true,
+      "replaces": "PARTS id='board' 主板 → drawBoard()",
+      "integration_note": "透明 PNG，居中绘制，尺寸约 PS；螺丝槽位 slots [[-.38,-.27],[.38,-.27],[-.38,.27],[.38,.27]]（相对 PS，板面四角安装孔）"
+    },
+    {
+      "file": "assets/part-fan.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 27686,
+      "transparent": true,
+      "replaces": "PARTS id='fan' 小风扇 → drawFan()",
+      "integration_note": "slots [[-.33,-.33],[.33,-.33],[-.33,.33],[.33,.33]]（方形外框四角螺丝）"
+    },
+    {
+      "file": "assets/part-car.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 27995,
+      "transparent": true,
+      "replaces": "PARTS id='car' 玩具车 → drawCar()",
+      "integration_note": "slots [[-.27,.25],[.27,.25],[0,-.2],[.36,-.01]]"
+    },
+    {
+      "file": "assets/part-case.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 9331,
+      "transparent": true,
+      "replaces": "PARTS id='case' 手机壳 → drawCase()",
+      "integration_note": "slots [[.11,-.3],[-.11,.31],[.11,.31],[0,.03]]"
+    },
+    {
+      "file": "assets/part-lamp.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 14673,
+      "transparent": true,
+      "replaces": "PARTS id='lamp' 小台灯 → drawLamp()",
+      "integration_note": "slots [[-.17,.36],[.17,.36],[0,-.02],[.2,-.27]]（底座两侧、灯杆关节、灯罩）"
+    },
+    {
+      "file": "assets/part-robot.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 19772,
+      "transparent": true,
+      "replaces": "PARTS id='robot' 机器人 → drawRobot()",
+      "integration_note": "slots [[-.27,-.26],[.27,-.26],[-.27,.16],[.27,.16]]"
+    },
+    {
+      "file": "assets/part-watch.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 14394,
+      "transparent": true,
+      "replaces": "PARTS id='watch' 智能手表 → drawWatch()",
+      "integration_note": "slots [[-.22,-.18],[.22,-.18],[0,.28]]"
+    },
+    {
+      "file": "assets/part-radio.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 26525,
+      "transparent": true,
+      "replaces": "PARTS id='radio' 小收音机 → drawRadio()",
+      "integration_note": "slots [[-.32,-.22],[.32,-.22],[-.32,.24],[.32,.24]]"
+    },
+    {
+      "file": "assets/part-drone.png",
+      "width": 384,
+      "height": 384,
+      "bytes": 15360,
+      "transparent": true,
+      "replaces": "PARTS id='drone' 小无人机 → drawDrone()",
+      "integration_note": "slots [[-.36,-.28],[.36,-.28],[-.36,.28],[.36,.28]]（四个桨座附近）"
+    },
+    {
+      "file": "assets/screw-cross.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 5848,
+      "transparent": true,
+      "replaces": "drawScrew() 中 sc.ty==='cross' 十字螺丝（银色）；toolSvg('cross') 底部工具栏十字按钮图标",
+      "integration_note": "透明 PNG，顶视圆头；游戏内按 sc.angle 旋转"
+    },
+    {
+      "file": "assets/screw-slot.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 10224,
+      "transparent": true,
+      "replaces": "drawScrew() 中 sc.ty==='slot' 一字螺丝（黄铜）；toolSvg('slot')",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/screw-hex.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 8823,
+      "transparent": true,
+      "replaces": "drawScrew() 中 sc.ty==='hex' 六角螺丝（蓝钢）；toolSvg('hex')",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/screw-rusty.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 13848,
+      "transparent": true,
+      "replaces": "drawScrew() 中 sc.rusty 生锈螺丝",
+      "integration_note": "透明 PNG，可叠加在对应类型上或直接替换锈蚀外观"
+    },
+    {
+      "file": "assets/screwdriver.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 5714,
+      "transparent": true,
+      "replaces": "吉祥物手持螺丝刀（drawMascot 手部）；通用工具图标",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/drill.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 12704,
+      "transparent": true,
+      "replaces": "shopIcon('drill') 商店升级「电钻」图标",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-fish.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 7378,
+      "transparent": true,
+      "replaces": "底部按钮 #btnFish 摸鱼（ICO.fish）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-tea.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 6207,
+      "transparent": true,
+      "replaces": "底部按钮 #btnTea 奶茶（ICO.tea / shopIcon('tea')）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-shop.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 7688,
+      "transparent": true,
+      "replaces": "商店按钮/图标（ICO.shop，btnShop1 等）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-home.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 7716,
+      "transparent": true,
+      "replaces": "首页/养家相关图标（ICO.home）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-trophy.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 7227,
+      "transparent": true,
+      "replaces": "排行榜图标（ICO.board 奖杯）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-medal.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 5879,
+      "transparent": true,
+      "replaces": "成就图标（ICO.medal）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-pause.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 3850,
+      "transparent": true,
+      "replaces": "HUD 暂停按钮 #btnPause（ICO.pause）",
+      "integration_note": "透明 PNG"
+    },
+    {
+      "file": "assets/icon-sound.png",
+      "width": 160,
+      "height": 160,
+      "bytes": 5638,
+      "transparent": true,
+      "replaces": "静音按钮 #muteBtn1/#muteBtn2（ICO.soundOn）",
+      "integration_note": "透明 PNG"
+    }
+  ],
+  "notes": [
+    "金色零件（p.gold）：可用 canvas filter（如 sepia/hue-rotate + 金色光晕）给零件贴图上金色，或保留原金色光晕效果",
+    "零件绘制入口：render() 中 p.T.draw(ctx, PS, p, t)，建议改为 ctx.drawImage(sprite, -PS/2, -PS/2, PS, PS)，螺丝仍由 drawScrew 按 slots 叠加绘制",
+    "未包含：老板 drawBoss()、工资条/结局/IPO 画面专用绘制，仍为代码绘制，可后续补充",
+    "sw.js 如有缓存清单，集成时需把 assets/ 加入预缓存"
+  ]
+}
